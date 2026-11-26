@@ -346,7 +346,7 @@ lasd_station_boundaries:
   source: arcgis
   url: https://arcgis.gis.lacounty.gov/arcgis/rest/services/Sheriff/RD/MapServer/7
   description: LA County Sheriff and municipal police station boundaries (all law enforcement jurisdictions)
-  expected_count: null  # TBD - will determine after first fetch
+  expected_count: 92
   expected_tolerance: 20
   geometry_type: polygon
   id_field: station

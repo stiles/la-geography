@@ -40,7 +40,7 @@ All layers available as clean GeoJSON with standardized fields, area calculation
 - **LAPD Divisions** (21): Pacific, Rampart, Central, etc.
 - **LAPD Reporting Districts** (~1,191): Finest-grained LAPD geography
 - **LAPD Station Locations** (21): Police station addresses and locations
-- **Sheriff & Municipal Police** (TBD): Sheriff station and municipal police boundaries for areas outside LA City (Alhambra Police, Santa Monica Police, Inglewood Police, Lancaster Sheriff, etc.)
+- **Sheriff & Municipal Police** (92): Sheriff station and municipal police boundaries for areas outside LA City (Alhambra Police, Santa Monica Police, Inglewood Police, Lancaster Sheriff, etc.)
 
 ### LA city
 - **City Boundary**: Official city limits
@@ -222,7 +222,7 @@ All layers are publicly accessible via HTTPS. Click layer names to download:
 | [LAPD divisions](https://stilesdata.com/la-geography/lapd_divisions.geojson) | 0.84 MB |
 | [LAPD reporting districts](https://stilesdata.com/la-geography/lapd_reporting_districts.geojson) | 6.50 MB |
 | [LAPD station locations](https://stilesdata.com/la-geography/lapd_station_locations.geojson) | 0.01 MB |
-| [LA County Sheriff & municipal police boundaries](https://stilesdata.com/la-geography/lasd_station_boundaries.geojson) | TBD |
+| [LA County Sheriff & municipal police boundaries](https://stilesdata.com/la-geography/lasd_station_boundaries.geojson) | 14.26 MB |
 | [LA city boundary](https://stilesdata.com/la-geography/la_city_boundary.geojson) | 0.40 MB |
 | [LA city neighborhoods](https://stilesdata.com/la-geography/la_city_neighborhoods.geojson) | 0.95 MB |
 | [LA city neighborhood councils](https://stilesdata.com/la-geography/la_city_neighborhood_councils.geojson) | 2.80 MB |
@@ -230,8 +230,8 @@ All layers are publicly accessible via HTTPS. Click layer names to download:
 | [LA city parks](https://stilesdata.com/la-geography/la_city_parks.geojson) | 5.00 MB |
 | [LA County boundary](https://stilesdata.com/la-geography/la_county_boundary.geojson) | 2.80 MB |
 | [LA County cities](https://stilesdata.com/la-geography/la_county_cities.geojson) | 13.53 MB |
-| [LA County supervisor districts](https://stilesdata.com/la-geography/la_county_supervisor_districts.geojson) | TBD |
-| [LA County ZIP codes](https://stilesdata.com/la-geography/la_county_zip_codes.geojson) | TBD |
+| [LA County supervisor districts](https://stilesdata.com/la-geography/la_county_supervisor_districts.geojson) | 6.78 MB |
+| [LA County ZIP codes](https://stilesdata.com/la-geography/la_county_zip_codes.geojson) | 19.61 MB |
 | [LA County school districts](https://stilesdata.com/la-geography/la_county_school_districts.geojson) | 4.30 MB |
 | [LA freeways](https://stilesdata.com/la-geography/la_freeways.geojson) | 1.62 MB |
 | [LA Metro lines](https://stilesdata.com/la-geography/la_metro_lines.geojson) | 0.44 MB |
