@@ -1,10 +1,12 @@
 [project]
 name = "la-geography"
 version = "0.1.0"
-description = "Add your description here"
+description = "Clean, versioned Los Angeles boundary layers with optional 2020 Census demographics and a point-lookup API"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "boto3>=1.44.12",
+    "census>=0.8.27",
     "ezesri>=0.3.2",
     "geopandas>=1.1.1",
     "jupyterlab>=4.4.10",
@@ -13,4 +15,17 @@ dependencies = [
     "numba>=0.62.1",
     "pandas>=2.3.3",
     "pyarrow>=22.0.0",
+    "pygris>=0.2.1",
+    "pyyaml>=6.0.3",
+    "requests>=2.32.5",
+    "shapely>=2.1.2",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# lambda/tests has its own pytest.ini; run it with `make lambda-test`
+testpaths = ["tests"]

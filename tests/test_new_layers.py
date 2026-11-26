@@ -51,7 +51,6 @@ def test_airports():
         print(f"  ✓ Found: {matches.iloc[0]['name']}")
     
     print("  ✓ All airport tests passed")
-    return True
 
 
 def test_noise_contours():
@@ -88,7 +87,6 @@ def test_noise_contours():
     print(f"  ✓ LAX area in {in_noise.iloc[0]['class']} dB contour")
     
     print("  ✓ All noise contour tests passed")
-    return True
 
 
 def test_election_precincts():
@@ -132,7 +130,6 @@ def test_election_precincts():
         print(f"  ✓ {name}: Precinct {precinct.iloc[0]['precinct']}")
     
     print("  ✓ All election precinct tests passed")
-    return True
 
 
 def test_coordinate_lookups():
@@ -180,36 +177,4 @@ def test_coordinate_lookups():
             print(f"    ✗ No precinct found")
     
     print("\n  ✓ All coordinate lookup tests passed")
-    return True
-
-
-def main():
-    """Run all tests."""
-    print("=" * 60)
-    print("Testing New LA Geography Layers")
-    print("=" * 60)
-    
-    try:
-        test_airports()
-        test_noise_contours()
-        test_election_precincts()
-        test_coordinate_lookups()
-        
-        print("\n" + "=" * 60)
-        print("✓ ALL TESTS PASSED")
-        print("=" * 60)
-        return 0
-    
-    except AssertionError as e:
-        print(f"\n✗ TEST FAILED: {e}")
-        return 1
-    except Exception as e:
-        print(f"\n✗ ERROR: {e}")
-        import traceback
-        traceback.print_exc()
-        return 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 

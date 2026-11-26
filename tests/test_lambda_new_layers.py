@@ -3,6 +3,7 @@
 Test Lambda handler with new airport and election precinct layers.
 
 Simulates Lambda invocations with test coordinates.
+Run with: uv run pytest tests/
 """
 
 import sys
@@ -59,7 +60,6 @@ def test_lax_area():
     if results.get("neighborhood"):
         print(f"  ✓ Neighborhood: {results['neighborhood']}")
     
-    return True
 
 
 def test_downtown_la():
@@ -100,7 +100,6 @@ def test_downtown_la():
     if results.get("lapd_division"):
         print(f"  ✓ LAPD Division: {results['lapd_division']}")
     
-    return True
 
 
 def test_burbank_airport():
@@ -139,59 +138,4 @@ def test_burbank_airport():
     else:
         print(f"  ⚠ Not in airport noise contour")
     
-    return True
-
-
-def print_full_response():
-    """Print a full response for inspection."""
-    print("\n" + "=" * 60)
-    print("Full Response Example (LAX Area)")
-    print("=" * 60)
-    
-    event = {
-        "queryStringParameters": {
-            "lat": "33.9416",
-            "lon": "-118.4085"
-        }
-    }
-    
-    response = lambda_handler(event, None)
-    body = json.loads(response["body"])
-    
-    print(json.dumps(body, indent=2))
-
-
-def main():
-    """Run all tests."""
-    print("=" * 60)
-    print("Testing Lambda Handler with New Layers")
-    print("=" * 60)
-    print("\nNote: Using local files instead of S3")
-    
-    try:
-        # Clear cache to force reload
-        _layer_cache.clear()
-        
-        test_lax_area()
-        test_downtown_la()
-        test_burbank_airport()
-        print_full_response()
-        
-        print("\n" + "=" * 60)
-        print("✓ ALL LAMBDA TESTS PASSED")
-        print("=" * 60)
-        return 0
-    
-    except AssertionError as e:
-        print(f"\n✗ TEST FAILED: {e}")
-        return 1
-    except Exception as e:
-        print(f"\n✗ ERROR: {e}")
-        import traceback
-        traceback.print_exc()
-        return 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 

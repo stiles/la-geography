@@ -157,12 +157,6 @@ class TestQueryPoint:
             (-118.27, 34.04)
         ])
         
-        downtown_gdf = gpd.GeoDataFrame(
-            {"name": ["Downtown"], "slug": ["downtown"]},
-            geometry=[downtown_poly],
-            crs="EPSG:4326"
-        )
-        
         # Create a polygon for Venice
         venice_poly = Polygon([
             (-118.48, 33.98),
@@ -172,17 +166,15 @@ class TestQueryPoint:
             (-118.48, 33.98)
         ])
         
-        venice_gdf = gpd.GeoDataFrame(
-            {"name": ["Venice"], "slug": ["venice"]},
-            geometry=[venice_poly],
-            crs="EPSG:4326"
-        )
-        
+        # Match the cache format built by handler.load_layers()
         return {
             "la_neighborhoods_comprehensive": {
-                "gdf": gpd.GeoDataFrame(
-                    pd.concat([downtown_gdf, venice_gdf], ignore_index=True)
-                ),
+                "features": [
+                    {"geometry": downtown_poly,
+                     "properties": {"name": "Downtown", "slug": "downtown"}},
+                    {"geometry": venice_poly,
+                     "properties": {"name": "Venice", "slug": "venice"}},
+                ],
                 "config": {
                     "name": "la_neighborhoods_comprehensive",
                     "response_key": "neighborhood",

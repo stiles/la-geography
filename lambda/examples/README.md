@@ -61,9 +61,9 @@ Install required dependencies:
 pip install requests
 ```
 
-Or use from the project root:
+Or use the project environment from the repo root:
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 

@@ -1,7 +1,7 @@
 # Makefile for la-geo pipeline
 # Usage: make [target]
 
-.PHONY: help fetch standardize validate export quicklook s3-upload s3-download s3-list fetch-census apportion-census apportion-census-test validate-census lambda-layer lambda-test lambda-build lambda-deploy lambda-local lambda-invoke clean all
+.PHONY: help fetch standardize simplify test s3-upload s3-download s3-list fetch-census apportion-census apportion-census-test validate-census lambda-layer lambda-test lambda-build lambda-deploy lambda-domain lambda-local lambda-invoke clean all
 
 # Default target
 help:
@@ -11,6 +11,7 @@ help:
 	@echo "  fetch        - Fetch raw layers from configured sources"
 	@echo "  standardize  - Clean and normalize raw data (process_raw.py)"
 	@echo "  simplify     - Create simplified neighborhoods GeoJSON for web mapping"
+	@echo "  test         - Run data-layer tests (requires data/standard/)"
 	@echo "  s3-upload    - Upload processed layers to S3"
 	@echo "  s3-download  - Download layers from S3"
 	@echo "  s3-list      - List available layers in S3"
@@ -31,6 +32,7 @@ help:
 	@echo "  lambda-invoke       - Test deployed Lambda with sample request"
 	@echo ""
 	@echo "  all          - Run full pipeline (fetch -> standardize)"
+	@echo "                 (validation runs during fetch)"
 	@echo "  clean        - Remove generated files"
 	@echo ""
 	@echo "Example: make fetch standardize apportion-census"
@@ -53,26 +55,9 @@ simplify:
 	python scripts/simplify_neighborhoods.py --api-layers
 	@echo "✓ Simplification complete"
 
-# Validate geometry and counts
-# Note: validate.py not yet implemented - using basic validation from fetch
-validate:
-	@echo "Note: validate.py not yet implemented"
-	@echo "Layers are validated during fetch (see fetch_boundaries.py)"
-	@echo "For census validation, use: make validate-census"
-
-# Export to multiple formats
-# Note: export.py not yet implemented (layers already exported to data/standard/)
-# export:
-# 	@echo "Exporting layers..."
-# 	python scripts/export.py --input data/standard/
-# 	@echo "✓ Export complete"
-
-# Generate quicklook previews
-# Note: quicklook.py not yet implemented
-# quicklook:
-# 	@echo "Generating quicklooks..."
-# 	python scripts/quicklook.py --input data/standard/ --output data/docs/
-# 	@echo "✓ Quicklooks generated"
+# Run data-layer tests (needs data/standard/; see `make s3-download`)
+test:
+	uv run pytest
 
 # S3 operations
 s3-upload:
@@ -133,7 +118,7 @@ lambda-layer:
 
 lambda-test:
 	@echo "Running Lambda function tests..."
-	cd lambda && pytest tests/ -v
+	cd lambda && uv run --project .. pytest tests/ -v
 	@echo "✓ Tests complete"
 
 lambda-build:

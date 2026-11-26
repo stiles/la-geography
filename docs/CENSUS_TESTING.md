@@ -6,12 +6,12 @@ Step-by-step guide for testing the Census demographics enrichment pipeline.
 
 1. **Install dependencies:**
    ```bash
-   uv pip install -r requirements.txt
+   uv sync
    ```
    
-   New dependencies for Census:
-   - `pygris>=0.1.6` - Downloads Census TIGER/Line shapefiles
-   - `census>=0.8.22` - Census API client
+   Census-specific dependencies (included in `pyproject.toml`):
+   - `pygris` - Downloads Census TIGER/Line shapefiles
+   - `census` - Census API client
 
 2. **Get Census API key:**
    Follow instructions in [CENSUS_SETUP.md](CENSUS_SETUP.md)

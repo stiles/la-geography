@@ -175,18 +175,18 @@ sam deploy --guided
 ## Quick Start
 
 ```bash
-# Set up environment
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.txt
+# Set up environment (Python 3.12+, managed with uv)
+uv sync
+source .venv/bin/activate
 
-# Fetch all layers
-make fetch
+# Option A: download the published layers + demographics
+make s3-download
 
-# Process and validate
-make standardize validate
+# Option B: rebuild from source (validation runs during fetch)
+make fetch standardize
 
-# Export final outputs
-make export
+# Run tests against data/standard/
+make test
 ```
 
 ## S3 storage
@@ -238,6 +238,9 @@ All layers are publicly accessible via HTTPS. Click layer names to download:
 | [LA County Fire Dept station boundaries](https://stilesdata.com/la-geography/lacofd_station_boundaries.geojson) | 5.10 MB |
 | [LA County Fire Dept station locations](https://stilesdata.com/la-geography/lacofd_station_locations.geojson) | 0.10 MB |
 | [LA Fire Dept (city) station boundaries](https://stilesdata.com/la-geography/lafd_station_boundaries.geojson) | 1.70 MB |
+| [LA County airports](https://stilesdata.com/la-geography/la_county_airports.geojson) | 0.01 MB |
+| [LA County airport noise contours](https://stilesdata.com/la-geography/la_county_airport_noise_contours.geojson) | 0.77 MB |
+| [LA County election precincts](https://stilesdata.com/la-geography/la_county_election_precincts.geojson) | 21.89 MB |
 | [Metadata](https://stilesdata.com/la-geography/metadata.json) | JSON |
 
 **Demographics files:**  
@@ -316,9 +319,10 @@ la-geography/
 │   ├── census_stats.py            # Quick demographics stats
 │   ├── process_raw.py             # Process complex layers
 │   ├── geo_utils.py               # Shared utilities
+│   ├── data_loader.py             # Load layers (+ demographics)
 │   └── s3_sync.py                 # Upload/download from S3
-└── tests/
-    └── test_validate.py
+├── lambda/                # Point-lookup API (AWS SAM)
+└── tests/                 # Data-layer tests (make test)
 ```
 
 ## Output format
@@ -374,7 +378,7 @@ Data sources retain their original licenses (typically public domain or CC0). Se
 
 ## Development
 
-- Python 3.10+
+- Python 3.12+ (the Lambda API runs on Python 3.11)
 - Key dependencies: geopandas, shapely, pyproj, pyarrow, ezesri
 - Managed with `uv` for reproducible environments
 
